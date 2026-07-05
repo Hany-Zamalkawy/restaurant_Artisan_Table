@@ -1,0 +1,128 @@
+/* --- ARTISANTABLE DESIGN SYSTEM: HERITAGE & HEARTH --- */
+
+:root {
+    /* Colors - Material 3 Palette */
+    --color-primary: #111111;            /* Deep Charcoal */
+    --color-background: #fbf9f9;         /* Cream Canvas */
+    --color-surface: #ffffff;
+    --color-surface-container: #efeded;
+    --color-tertiary: #2a0300;           /* Warm Terracotta */
+    --color-accent: #d96f55;             /* Terracotta Accent */
+    --color-outline: #747878;
+    --color-outline-variant: #c4c7c7;
+
+    /* Spacing */
+    --spacing-gutter: 24px;
+    --spacing-xl: 80px;
+    
+    /* Shadows */
+    --shadow-artisanal: 0 4px 20px rgba(60, 40, 30, 0.05);
+    --shadow-artisanal-hover: 0 8px 30px rgba(60, 40, 30, 0.08);
+}
+
+/* Base Styles */
+body {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Scale */
+h1, .font-headline-xl {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(2.25rem, 5vw, 4rem); /* Responsive sizing */
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+h2, h3, .font-headline-md {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.label, .font-label-md {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+p, .font-body {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* Components */
+
+/* The "Artisan" Dotted Leader */
+.dotted-leader {
+    border-bottom: 1px dotted var(--color-outline);
+    flex-grow: 1;
+    margin: 0 12px;
+    margin-bottom: 6px;
+    opacity: 0.6;
+}
+
+/* Navigation Blur Effect */
+.header-active {
+    background-color: rgba(251, 249, 249, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 10px rgba(0,0,0,0.05);
+    height: 64px !important;
+}
+
+/* Cards & Images */
+.artisanal-card {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+    border-radius: 8px;
+}
+
+.artisanal-card img {
+    border-radius: 8px;
+    transition: transform 0.7s ease;
+    box-shadow: var(--shadow-artisanal);
+}
+
+.artisanal-card:hover img {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-artisanal-hover);
+}
+
+/* Utility Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Booking Modal Styles */
+.modal { position: fixed; inset: 0; display: grid; place-items: center; z-index: 60; pointer-events: none; }
+.modal[aria-hidden="false"] { pointer-events: auto; }
+.modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.45); opacity: 0; transition: opacity 200ms ease; }
+.modal-panel { position: relative; background: var(--color-background); border-radius: 12px; padding: 24px; width: 94%; max-width: 520px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); transform: translateY(12px) scale(0.98); transition: all 220ms ease; opacity: 0; }
+.modal.open .modal-overlay { opacity: 1; }
+.modal.open .modal-panel { transform: translateY(0) scale(1); opacity: 1; }
+.modal-close { position: absolute; top: 12px; right: 12px; background: transparent; border: 0; font-size: 22px; cursor: pointer; }
+.form-row { margin-bottom: 12px; }
+.form-row input, .form-row textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--color-outline-variant); border-radius: 6px; font-family: 'Work Sans', sans-serif; }
+.form-row input[type="date"], .form-row input[type="time"] { padding: 8px 10px; }
+.hidden { display: none !important; }
+
+/* Branch list styles */
+.branch-list { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.branch-btn { background: transparent; border: 1px solid var(--color-outline-variant); padding: 6px 10px; border-radius: 999px; font-size: 13px; cursor: pointer; color: var(--color-primary); }
+.branch-btn:hover { background: var(--color-accent); color: white; border-color: transparent; }

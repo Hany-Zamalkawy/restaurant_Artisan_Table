@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtisanTable | Seasonal Gastronomy & Craft</title>
+
+    <!-- DESIGN SYSTEM FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+    <!-- MATERIAL SYMBOLS (Light weight for elegance) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&display=swap" />
+
+    <!-- TAILWIND CSS CONFIGURATION -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-cream': '#fbf9f9',      /* Level 0 Background */
+                        'brand-charcoal': '#111111',   /* Primary Text/Elements */
+                        'brand-terracotta': '#2a0300', /* Deep Accent */
+                        'brand-accent': '#d96f55',     /* Call to Action */
+                        'brand-outline': '#747878',    /* Secondary Text */
+                        'brand-surface': '#efeded',    /* Level 1 Containers */
+                    },
+                    fontFamily: {
+                        'serif': ['EB Garamond', 'serif'],
+                        'sans': ['Work Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'artisanal': '0 4px 20px rgba(60, 40, 30, 0.05)',
+                        'artisanal-lg': '0 12px 40px rgba(60, 40, 30, 0.08)',
+                    },
+                    borderRadius: {
+                        'sm': '0.125rem',
+                        'DEFAULT': '0.25rem',
+                        'lg': '0.5rem',
+                        'xl': '0.75rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CUSTOM CSS (Design System Components) -->
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="font-sans antialiased">
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="main-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 h-24 flex items-center">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer">
+                <span class="material-symbols-outlined text-3xl">restaurant_menu</span>
+                <span class="font-serif text-2xl font-medium tracking-tight">ArtisanTable</span>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-10">
+                <a href="#discover" class="label-caps text-brand-charcoal hover:text-brand-accent transition-colors">Discover</a>
+                <a href="#menu" class="label-caps text-brand-outline hover:text-brand-charcoal transition-colors">The Menu</a>
+                <a href="#about" class="label-caps text-brand-outline hover:text-brand-charcoal transition-colors">Our Story</a>
+                <button class="bg-brand-charcoal text-white px-8 py-3 rounded-sm label-caps hover:bg-brand-terracotta transition-all shadow-artisanal booking-trigger">Book a Table</button>
+            </nav>
+
+            <div class="flex items-center gap-4 md:hidden">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="discover" class="relative min-h-[90vh] flex items-center pt-24 overflow-hidden">
+            <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <div class="lg:col-span-7 space-y-8 z-10">
+                    <span class="label-caps text-brand-accent reveal">Sourced within 50 miles</span>
+                    <h1 class="display-xl reveal" style="transition-delay: 150ms;">A Celebration of <br/><span class="italic font-normal">Provenance</span> & Craft.</h1>
+                    <p class="body-text text-brand-outline max-w-lg reveal" style="transition-delay: 300ms;">
+                        Welcome to a sanctuary of slow-food gastronomy. We believe in the honesty of ingredients, the precision of traditional methods, and the intimacy of the shared table.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6 pt-4 reveal" style="transition-delay: 450ms;">
+                        <button class="bg-brand-charcoal text-white px-10 py-5 rounded-sm label-caps hover:bg-brand-terracotta transition-all shadow-artisanal-lg">Explore the Current Harvest</button>
+                        <button class="flex items-center gap-3 label-caps hover:text-brand-accent transition-all booking-trigger">
+                            View Producers <span class="material-symbols-outlined">arrow_right_alt</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-5 relative reveal" style="transition-delay: 300ms;">
+                    <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-artisanal-lg group rotate-2 hover:rotate-0 transition-transform duration-1000">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=1000" 
+                             alt="Artisanal Setting" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- Tactile visual depth -->
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-brand-surface rounded-full -z-10 opacity-50"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU HIGHLIGHTS -->
+        <section id="menu" class="py-32 bg-brand-surface/20">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-6 reveal">
+                    <div class="max-w-xl">
+                        <span class="label-caps text-brand-accent">Winter Selection</span>
+                        <h2 class="heading-md text-5xl mt-4">The Seasonal Table</h2>
+                    </div>
+                    <a href="#" class="label-caps border-b border-brand-charcoal pb-1 hover:text-brand-accent hover:border-brand-accent transition-colors">See the Full Menu</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                    <!-- Menu Item Card -->
+                    <article class="reveal group hover-lift" style="transition-delay: 100ms;">
+                        <div class="aspect-square overflow-hidden rounded-xl mb-8 shadow-artisanal">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=800" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <div class="flex items-end mb-4">
+                            <h3 class="font-serif text-2xl group-hover:text-brand-accent transition-colors">Heirloom Carrot Tartare</h3>
+                            <div class="dotted-leader"></div>
+                            <span class="font-sans font-medium">$26</span>
+                        </div>
+                        <p class="body-text text-sm text-brand-outline italic leading-relaxed">
+                            Honey-lacquered heritage carrots, pistachio dukkah, whipped labneh, and basil oil.
+                        </p>
+                    </article>
+
+                    <!-- Menu Item Card 2 -->
+                    <article class="reveal group hover-lift" style="transition-delay: 300ms;">
+                        <div class="aspect-square overflow-hidden rounded-xl mb-8 shadow-artisanal">
+                            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&q=80&w=800" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <div class="flex items-end mb-4">
+                            <h3 class="font-serif text-2xl group-hover:text-brand-accent transition-colors">Wild Ocean Trout</h3>
+                            <div class="dotted-leader"></div>
+                            <span class="font-sans font-medium">$42</span>
+                        </div>
+                        <p class="body-text text-sm text-brand-outline italic leading-relaxed">
+                            Sustainable trout, crispy samphire, saffron risotto, and a citrus-butter emulsion.
+                        </p>
+                    </article>
+
+                    <!-- Menu Item Card 3 -->
+                    <article class="reveal group hover-lift" style="transition-delay: 500ms;">
+                        <div class="aspect-square overflow-hidden rounded-xl mb-8 shadow-artisanal">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <div class="flex items-end mb-4">
+                            <h3 class="font-serif text-2xl group-hover:text-brand-accent transition-colors">Dry-Aged Ribeye</h3>
+                            <div class="dotted-leader"></div>
+                            <span class="font-sans font-medium">$64</span>
+                        </div>
+                        <p class="body-text text-sm text-brand-outline italic leading-relaxed">
+                            45-day aged beef wood-fired over hickory, finished with smoked sea salt and bone marrow jus.
+                        </p>
+                    </article>
+
+                    <!-- Menu Item Card 4 -->
+                    <article class="reveal group hover-lift" style="transition-delay: 700ms;">
+                        <div class="aspect-square overflow-hidden rounded-xl mb-8 shadow-artisanal">
+                            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=800" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <div class="flex items-end mb-4">
+                            <h3 class="font-serif text-2xl group-hover:text-brand-accent transition-colors">Chestnut & Sage Gnocchi</h3>
+                            <div class="dotted-leader"></div>
+                            <span class="font-sans font-medium">$28</span>
+                        </div>
+                        <p class="body-text text-sm text-brand-outline italic leading-relaxed">
+                            Hand-rolled gnocchi, roasted chestnuts, brown butter, toasted sage, and grated ricotta salata.
+                        </p>
+                    </article>
+
+                    <!-- Menu Item Card 5 -->
+                    <article class="reveal group hover-lift" style="transition-delay: 900ms;">
+                        <div class="aspect-square overflow-hidden rounded-xl mb-8 shadow-artisanal">
+                            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=800" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <div class="flex items-end mb-4">
+                            <h3 class="font-serif text-2xl group-hover:text-brand-accent transition-colors">Charred Brussels & Anchovy</h3>
+                            <div class="dotted-leader"></div>
+                            <span class="font-sans font-medium">$18</span>
+                        </div>
+                        <p class="body-text text-sm text-brand-outline italic leading-relaxed">
+                            Crispy Brussels sprouts, warm garlic anchovy vinaigrette, toasted hazelnuts, and lemon zest.
+                        </p>
+                    </article>
+
+                    <!-- Menu Item Card 6 -->
+                    <article class="reveal group hover-lift" style="transition-delay: 1100ms;">
+                        <div class="aspect-square overflow-hidden rounded-xl mb-8 shadow-artisanal">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <div class="flex items-end mb-4">
+                            <h3 class="font-serif text-2xl group-hover:text-brand-accent transition-colors">Poached Pear & Honey Cheesecake</h3>
+                            <div class="dotted-leader"></div>
+                            <span class="font-sans font-medium">$12</span>
+                        </div>
+                        <p class="body-text text-sm text-brand-outline italic leading-relaxed">
+                            Delicate cheesecake with poached pears, local honey, and toasted oat crumble.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- OUR STORY SECTION -->
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="heading-md text-4xl mb-6">Our Story</h2>
+            <p class="body-text text-brand-outline mb-6">
+                Founded on a respect for place and season, ArtisanTable brings together farmers, fishers, and craft producers to celebrate a living, local food culture. We build menus around ingredient stories and time-honored techniques.
+            </p>
+            <div class="flex gap-4">
+                <button class="bg-brand-accent text-white px-8 py-3 rounded-sm label-caps booking-trigger">Book a Table</button>
+                <a href="#menu" class="label-caps text-brand-charcoal self-center">View Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-charcoal text-brand-cream pt-32 pb-16">
+        <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-20">
+            <div class="lg:col-span-5 space-y-10">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-4xl">restaurant_menu</span>
+                    <span class="font-serif text-4xl tracking-tight">ArtisanTable</span>
+                </div>
+                <p class="body-text text-brand-outline opacity-70 max-w-sm leading-relaxed">
+                    A boutique dining experience committed to seasonal integrity, local provenance, and the art of modern hospitality.
+                </p>
+                <div class="flex gap-8">
+                    <a href="#" class="label-caps text-brand-accent hover:text-white transition-colors">Instagram</a>
+                    <a href="#" class="label-caps text-brand-accent hover:text-white transition-colors">The Journal</a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-12">
+                <div class="space-y-6">
+                    <h4 class="label-caps text-white">The Kitchen</h4>
+                    <ul class="space-y-3 text-sm text-brand-outline">
+                        <li><a href="#" class="hover:text-white transition-colors">Our Producers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Sample Menus</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Private Dining</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-6">
+                    <h4 class="label-caps text-white">Visit</h4>
+                    <p class="text-sm text-brand-outline leading-loose">
+                        42 Culinary Row<br/>
+                        Manhattan, NY 10014<br/>
+                        <span class="text-brand-accent mt-4 inline-block">Reservations Mandatory</span>
+                    </p>
+                </div>
+                <div class="space-y-6">
+                    <h4 class="label-caps text-white">Join the Circle</h4>
+                    <form class="border-b border-brand-outline/30 flex items-center py-2 group">
+                        <input type="email" placeholder="Email Address" class="bg-transparent text-sm w-full focus:outline-none placeholder:text-brand-outline/40">
+                        <button class="material-symbols-outlined group-hover:translate-x-1 transition-transform">east</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-6 mt-32 pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <span class="text-[10px] label-caps opacity-30">&copy; 2024 ArtisanTable Gastronomy Group.</span>
+            <div class="flex gap-10 opacity-30 text-[10px] label-caps">
+                <a href="#" class="hover:opacity-100 transition-opacity">Privacy Policy</a>
+                <a href="#" class="hover:opacity-100 transition-opacity">Terms of Craft</a>
+            </div>
+        </div>
+        <!-- Branches (placeholder if no Git repo detected) -->
+        <div class="container mx-auto px-6 mt-6 pb-8">
+            <div class="branch-list bg-brand-surface/10 rounded-md p-4 flex items-center justify-between">
+                <div>
+                    <div class="label-caps text-sm text-brand-outline">Branches</div>
+                    <div class="flex gap-3 mt-3">
+                        <button class="branch-btn">main</button>
+                        <button class="branch-btn">develop</button>
+                        <button class="branch-btn">feature/our-story</button>
+                        <button class="branch-btn">feature/booking-modal</button>
+                    </div>
+                </div>
+                <div class="text-sm text-brand-outline opacity-70">Git repo not detected locally — placeholders shown.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE NAVIGATION (Floating) -->
+    <nav class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-sm bg-brand-charcoal text-white rounded-full h-16 flex justify-around items-center px-4 shadow-2xl z-50">
+        <a href="#" class="flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-2xl">home</span><span class="text-[8px] label-caps">Home</span></a>
+        <a href="#menu" class="flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-2xl">menu_book</span><span class="text-[8px] label-caps">Menu</span></a>
+        <a href="#" class="flex flex-col items-center gap-0.5 text-brand-accent"><span class="material-symbols-outlined text-2xl">calendar_today</span><span class="text-[8px] label-caps">Book</span></a>
+        <a href="#" class="flex flex-col items-center gap-0.5"><span class="material-symbols-outlined text-2xl">person</span><span class="text-[8px] label-caps">Profile</span></a>
+    </nav>
+
+    <!-- DESIGN SYSTEM LOGIC -->
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal" aria-hidden="true">
+        <div class="modal-overlay" data-close></div>
+        <div class="modal-panel">
+            <button class="modal-close" aria-label="Close" data-close>&times;</button>
+            <h3 class="heading-md">Book a Table</h3>
+            <form id="booking-form" class="mt-4">
+                <div class="form-row"><input name="name" type="text" placeholder="Full name" required></div>
+                <div class="form-row"><input name="email" type="email" placeholder="Email" required></div>
+                <div class="form-row"><input name="phone" type="tel" placeholder="Phone (optional)"></div>
+                <div class="form-row">
+                    <input name="date" type="date" required>
+                    <input name="time" type="time" required>
+                </div>
+                <div class="form-row"><input name="party" type="number" min="1" max="20" placeholder="Party size" required></div>
+                <div class="form-row"><textarea name="notes" rows="3" placeholder="Special requests (optional)"></textarea></div>
+                <div class="form-row"><button type="submit" class="bg-brand-charcoal text-white px-6 py-2 rounded-sm">Request Reservation</button></div>
+                <div id="booking-feedback" class="mt-3 text-sm text-brand-accent hidden"></div>
+            </form>
+        </div>
+    </div>
+    <script src="Javascript/script.js"></script>
+</body>
+</html>
